@@ -1,0 +1,21 @@
+{
+  "name": "@yonder/studio-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base.css": "./src/base.css",
+    "./shell.css": "./src/shell.css",
+    "./interactions.css": "./src/interactions.css",
+    "./Choice": "./src/Choice.tsx",
+    "./primitives": "./src/primitives.tsx",
+    "./mark.svg": "./src/assets/mark.svg"
+  },
+  "peerDependencies": {
+    "@fontsource-variable/manrope": "^5.2.5",
+    "@fontsource-variable/noto-serif-sc": "^6.0.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

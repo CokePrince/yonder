@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+build/
+*.egg-info/
+
+# Local wheel build artifacts; keep evaluation JSON/HTML as evidence.
+/test-results/**/wheels/

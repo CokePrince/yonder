@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/interview/interview-event.v0.1.schema.json",
+  "title": "InterviewEvent v0.1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "event_id", "study_id", "session_id", "session_kind", "occurred_at", "actor", "modality", "event_type", "payload"],
+  "properties": {
+    "schema_version": {"const": "0.1"},
+    "event_id": {"type": "string", "minLength": 8},
+    "study_id": {"type": "string"},
+    "session_id": {"type": "string"},
+    "session_kind": {"enum": ["pilot_deployment", "controlled_study", "internal_test"]},
+    "sequence_no": {"type": ["integer", "null"], "minimum": 0},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "received_at": {"type": ["string", "null"], "format": "date-time"},
+    "actor": {"enum": ["participant", "assistant", "researcher", "system"]},
+    "modality": {"enum": ["text", "voice", "card", "image", "mixed", "system"]},
+    "event_type": {
+      "enum": [
+        "consent.recorded",
+        "participant.utterance.partial",
+        "participant.utterance.final",
+        "participant.utterance.corrected",
+        "assistant.question.approved",
+        "assistant.speech.interrupted",
+        "card.shown",
+        "card.selected",
+        "image.uploaded",
+        "image.reference",
+        "claim.proposed",
+        "claim.reviewed",
+        "modality.switched",
+        "session.paused",
+        "session.resumed",
+        "session.ended",
+        "session.handoff",
+        "kb.retrieved",
+        "system.error"
+      ]
+    },
+    "payload": {"type": "object"},
+    "source_ref": {"type": ["string", "null"]},
+    "correlation_id": {"type": ["string", "null"]},
+    "provider_run_id": {"type": ["string", "null"]},
+    "system_version": {"type": ["string", "null"]},
+    "prompt_version": {"type": ["string", "null"]},
+    "kb_version": {"type": ["string", "null"]}
+  }
+}

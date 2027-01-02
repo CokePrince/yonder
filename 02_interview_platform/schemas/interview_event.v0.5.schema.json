@@ -1,0 +1,562 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/interview/interview-event.v0.5.schema.json",
+  "title": "InterviewEvent v0.5 session control and playout receipts",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "study_id",
+    "session_id",
+    "session_kind",
+    "occurred_at",
+    "actor",
+    "modality",
+    "event_type",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.5"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "study_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "session_kind": {
+      "enum": [
+        "pilot_deployment",
+        "controlled_study",
+        "internal_test"
+      ]
+    },
+    "sequence_no": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "received_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "actor": {
+      "enum": [
+        "participant",
+        "assistant",
+        "researcher",
+        "system"
+      ]
+    },
+    "modality": {
+      "enum": [
+        "text",
+        "voice",
+        "card",
+        "image",
+        "mixed",
+        "system"
+      ]
+    },
+    "event_type": {
+      "enum": [
+        "consent.recorded",
+        "participant.utterance.partial",
+        "participant.utterance.final",
+        "participant.utterance.corrected",
+        "assistant.question.approved",
+        "assistant.speech.interrupted",
+        "card.shown",
+        "card.selected",
+        "image.uploaded",
+        "image.reference",
+        "claim.proposed",
+        "claim.reviewed",
+        "modality.switched",
+        "session.paused",
+        "session.resumed",
+        "session.ended",
+        "session.handoff",
+        "kb.retrieved",
+        "system.error",
+        "interview.decision",
+        "decision.requested",
+        "tool.receipt",
+        "component.dispatched",
+        "component.action",
+        "media.uploaded",
+        "media.deleted",
+        "assistant.speech.completed"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "source_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "correlation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "system_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kb_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "decision.requested"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "decision_id",
+              "trigger_event_ids",
+              "local_decision_ref",
+              "requested_tool_calls",
+              "control",
+              "context_degraded",
+              "model_version",
+              "policy_version"
+            ],
+            "properties": {
+              "decision_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trigger_event_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              },
+              "local_decision_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requested_tool_calls": {
+                "type": "array",
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "tool_call_id",
+                    "name"
+                  ],
+                  "properties": {
+                    "tool_call_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "name": {
+                      "enum": [
+                        "fetch_evidence_detail",
+                        "show_component",
+                        "submit_component",
+                        "session_control"
+                      ]
+                    },
+                    "component_id": {
+                      "enum": [
+                        "C02",
+                        "C03",
+                        "C04",
+                        "C05",
+                        "C06",
+                        "C07a",
+                        "C07b",
+                        "C07m",
+                        "C08",
+                        "C09",
+                        "C10",
+                        "C11",
+                        "C12"
+                      ]
+                    },
+                    "component_version": {
+                      "const": "0.1"
+                    }
+                  }
+                }
+              },
+              "control": {
+                "type": "object"
+              },
+              "context_degraded": {
+                "type": "boolean"
+              },
+              "model_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "policy_version": {
+                "const": "local-policy-0.1"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "tool.receipt"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "decision_id",
+              "tool_call_id",
+              "name",
+              "status",
+              "result"
+            ],
+            "properties": {
+              "decision_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tool_call_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "enum": [
+                  "fetch_evidence_detail",
+                  "show_component",
+                  "submit_component",
+                  "session_control"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "succeeded",
+                  "dispatched",
+                  "denied",
+                  "failed"
+                ]
+              },
+              "result": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "component.dispatched"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component_instance_id",
+              "decision_id",
+              "component_id",
+              "component_version",
+              "trigger_type",
+              "source_event_ids",
+              "input_contract",
+              "skippable"
+            ],
+            "properties": {
+              "component_instance_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "decision_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "component_id": {
+                "enum": [
+                  "C02",
+                  "C04",
+                  "C05",
+                  "C06",
+                  "C07a",
+                  "C07b",
+                  "C07m",
+                  "C08",
+                  "C09",
+                  "C10",
+                  "C11",
+                  "C12"
+                ]
+              },
+              "component_version": {
+                "const": "0.1"
+              },
+              "trigger_type": {
+                "enum": [
+                  "T1",
+                  "T2"
+                ]
+              },
+              "source_event_ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "candidate_text": {
+                "type": "string",
+                "minLength": 1
+              },
+              "candidate_claim_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "input_contract": {
+                "type": "object"
+              },
+              "skippable": {
+                "const": true
+              },
+              "config": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "component.action"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "component_instance_id",
+              "decision_id",
+              "component_id",
+              "component_version",
+              "status",
+              "source_event_ids"
+            ],
+            "properties": {
+              "component_instance_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "decision_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "component_id": {
+                "enum": [
+                  "C03",
+                  "C02",
+                  "C04",
+                  "C05",
+                  "C06",
+                  "C07a",
+                  "C07b",
+                  "C07m",
+                  "C08",
+                  "C09",
+                  "C10",
+                  "C11",
+                  "C12"
+                ]
+              },
+              "component_version": {
+                "const": "0.1"
+              },
+              "status": {
+                "enum": [
+                  "rendered",
+                  "submitted",
+                  "skipped"
+                ]
+              },
+              "candidate_claim_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_event_ids": {
+                "type": "array",
+                "minItems": 1,
+                "uniqueItems": true,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "data": {
+                "type": "object"
+              },
+              "input_contract_result": {
+                "enum": [
+                  "confirmed_intent",
+                  "rejected",
+                  "unresolved"
+                ]
+              },
+              "supersedes_event_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "source_event_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "input_modality": {
+                "enum": [
+                  "text",
+                  "voice"
+                ]
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "status": {
+                      "const": "submitted"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "data",
+                    "input_contract_result"
+                  ]
+                },
+                "else": {
+                  "not": {
+                    "anyOf": [
+                      {
+                        "required": [
+                          "data"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "input_contract_result"
+                        ]
+                      },
+                      {
+                        "required": [
+                          "supersedes_event_id"
+                        ]
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "assistant.speech.completed"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "action_id",
+              "scope"
+            ],
+            "properties": {
+              "action_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "scope": {
+                "const": "worker_playout_completed_not_proof_of_attention"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

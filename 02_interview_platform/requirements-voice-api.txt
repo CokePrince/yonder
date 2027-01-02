@@ -1,0 +1,2 @@
+# Token generation only; media/ASR/TTS stay in the separate .venv-voice environment.
+livekit-api==1.2.2

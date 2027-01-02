@@ -1,0 +1,16 @@
+[
+  {"id":"alias-ep","query":"我用EP管混匀","expected":"CONT-001"},
+  {"id":"alias-knob","query":"速度旋钮","expected":"PART-004"},
+  {"id":"alias-plate","query":"96孔板","expected":"CONT-005"},
+  {"id":"definition-touch","query":"施加接触压力才激活振荡","expected":"MODE-001"},
+  {"id":"definition-orbit","query":"小半径偏心轨道运动促使液体形成旋涡","expected":"DEV-001"},
+  {"id":"definition-timer","query":"设定时间后设备运行或停止","expected":"MODE-003"},
+  {"id":"usage-cleaning","query":"换头清理","expected":"USE-005"},
+  {"id":"usage-handsfree","query":"不用手扶","expected":"USE-002"},
+  {"id":"scoped-maintenance","query":"清洁维护","model_id":"MODEL-CORNING-6774","expected":"USE-007"},
+  {"id":"unknown-model","query":"规格","model_id":"unknown","empty":true},
+  {"id":"generic","query":"这个怎么样","empty":true},
+  {"id":"unrelated","query":"完全无关的天气预报","empty":true},
+  {"id":"english-stopwords","query":"the and what","empty":true},
+  {"id":"semantic-gap","query":"拧一下那个圆的东西","expected":"PART-004","diagnostic_only":true}
+]

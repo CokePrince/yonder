@@ -1,0 +1,28 @@
+{
+  "name": "@yonder/participant-ui",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./CanvasActions": "./src/CanvasActions.tsx",
+    "./ComponentEditors": "./src/ComponentEditors.tsx",
+    "./GroupingEditor": "./src/GroupingEditor.tsx",
+    "./LiveComponent": "./src/LiveComponent.tsx",
+    "./StructuredComponent": "./src/StructuredComponent.tsx",
+    "./TopicCards": "./src/TopicCards.tsx",
+    "./inkWash": "./src/inkWash.ts",
+    "./theme": "./src/theme.ts",
+    "./ConsentScreen": "./src/components/ConsentScreen.tsx",
+    "./StartInkLandscape": "./src/components/StartInkLandscape.tsx",
+    "./VividIcons": "./src/components/VividIcons.tsx",
+    "./grouping.css": "./src/grouping.css",
+    "./interview.css": "./src/interview.css",
+    "./style.css": "./src/style.css",
+    "./vivid.css": "./src/vivid.css"
+  },
+  "peerDependencies": {
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  }
+}

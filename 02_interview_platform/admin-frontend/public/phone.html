@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>远见 · 手机预览</title>
+    <link rel="icon" href="./mark.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #e9ede8;
+        display: grid;
+        place-content: center;
+        min-height: 100dvh;
+        margin: 0;
+      }
+      iframe {
+        display: block;
+        width: 390px;
+        height: min(844px, calc(100dvh - 48px));
+        border: 0;
+        outline: 7px solid #242d29;
+        border-radius: 28px;
+        box-shadow: 0 12px 50px #30433d35;
+      }
+      @media (max-width: 440px) {
+        iframe {
+          width: 100vw;
+          height: 100dvh;
+          border-radius: 0;
+          box-shadow: none;
+          outline: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <iframe title="远见手机布局" src="./"></iframe>
+  </body>
+</html>

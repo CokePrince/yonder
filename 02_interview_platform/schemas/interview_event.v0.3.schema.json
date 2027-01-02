@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/interview/interview-event.v0.3.schema.json",
+  "title": "InterviewEvent v0.3",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "event_id",
+    "study_id",
+    "session_id",
+    "session_kind",
+    "occurred_at",
+    "actor",
+    "modality",
+    "event_type",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.3"
+    },
+    "event_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "study_id": {
+      "type": "string"
+    },
+    "session_id": {
+      "type": "string"
+    },
+    "session_kind": {
+      "enum": [
+        "pilot_deployment",
+        "controlled_study",
+        "internal_test"
+      ]
+    },
+    "sequence_no": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "received_at": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date-time"
+    },
+    "actor": {
+      "enum": [
+        "participant",
+        "assistant",
+        "researcher",
+        "system"
+      ]
+    },
+    "modality": {
+      "enum": [
+        "text",
+        "voice",
+        "card",
+        "image",
+        "mixed",
+        "system"
+      ]
+    },
+    "event_type": {
+      "enum": [
+        "consent.recorded",
+        "participant.utterance.partial",
+        "participant.utterance.final",
+        "participant.utterance.corrected",
+        "assistant.question.approved",
+        "assistant.speech.interrupted",
+        "card.shown",
+        "card.selected",
+        "image.uploaded",
+        "image.reference",
+        "claim.proposed",
+        "claim.reviewed",
+        "modality.switched",
+        "session.paused",
+        "session.resumed",
+        "session.ended",
+        "session.handoff",
+        "kb.retrieved",
+        "system.error",
+        "interview.decision",
+        "decision.requested",
+        "tool.receipt"
+      ]
+    },
+    "payload": {
+      "type": "object"
+    },
+    "source_ref": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "correlation_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "provider_run_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "system_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "prompt_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kb_version": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "decision.requested"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "decision_id",
+              "trigger_event_ids",
+              "local_decision_ref",
+              "requested_tool_calls",
+              "control",
+              "context_degraded",
+              "model_version",
+              "policy_version"
+            ],
+            "properties": {
+              "decision_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "trigger_event_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              },
+              "local_decision_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "requested_tool_calls": {
+                "type": "array",
+                "maxItems": 4,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "tool_call_id",
+                    "name"
+                  ],
+                  "properties": {
+                    "tool_call_id": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "name": {
+                      "enum": [
+                        "fetch_evidence_detail",
+                        "show_component"
+                      ]
+                    },
+                    "component_id": {
+                      "const": "C03"
+                    },
+                    "component_version": {
+                      "const": "0.1"
+                    }
+                  }
+                }
+              },
+              "control": {
+                "type": "object"
+              },
+              "context_degraded": {
+                "type": "boolean"
+              },
+              "model_version": {
+                "type": "string",
+                "minLength": 1
+              },
+              "policy_version": {
+                "const": "local-policy-0.1"
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "event_type": {
+            "const": "tool.receipt"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "payload": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "decision_id",
+              "tool_call_id",
+              "name",
+              "status",
+              "result"
+            ],
+            "properties": {
+              "decision_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "tool_call_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "enum": [
+                  "fetch_evidence_detail",
+                  "show_component"
+                ]
+              },
+              "status": {
+                "enum": [
+                  "succeeded",
+                  "dispatched",
+                  "denied",
+                  "failed"
+                ]
+              },
+              "result": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

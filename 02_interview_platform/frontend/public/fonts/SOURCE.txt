@@ -1,0 +1,7 @@
+Noto Sans SC, variable, Version 2.04;241114210130;non-release
+Source: locally installed C:/Windows/Fonts/NotoSansSC-VF.ttf
+Upstream: https://github.com/google/fonts/tree/main/ofl/notosanssc
+Original SHA256: 763146584cf0710223441356b4395e279021b0806c196614377a7a0174ae074a
+License: SIL Open Font License 1.1 (OFL.txt)
+Subset: interface strings + GB2312 level 1 + ASCII/punctuation; other glyphs use system fallback.
+Generated with FontTools subset; no external runtime font requests.

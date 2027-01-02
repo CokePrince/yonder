@@ -1,0 +1,1374 @@
+/* ==========================================================================
+   VIVID DESIGN SYSTEM (远见) — START & PRIVACY/CONSENT SPEC REPLICATION
+   ========================================================================== */
+
+:root {
+  --theme-mountain-filter: hue-rotate(0deg) saturate(1) brightness(1);
+  --vivid-primary: var(--theme-primary, #1e594a);
+  --vivid-primary-hover: var(--theme-primary-hover, #184c3e);
+  --vivid-primary-active: var(--theme-primary-active, #123b30);
+  --vivid-brand-title: var(--theme-text-title, #0d382c);
+  --vivid-text-main: var(--theme-text-main, #17372e);
+  --vivid-text-title: var(--theme-text-title, #183a2f);
+  --vivid-text-sub: var(--theme-text-sub, #5a7368);
+  --vivid-text-muted: var(--theme-text-muted, #748c80);
+  --vivid-bg-parchment: var(--theme-bg-parchment, #f7f6f1);
+  --vivid-bg-pill: var(--theme-primary-surface, #e6efea);
+  --vivid-bg-pill-hover: var(--theme-primary-surface-hover, #dde8e2);
+  --vivid-border-subtle: var(--theme-border-subtle, #e2ece5);
+  --vivid-border-input: var(--theme-border-input, #ccd7d1);
+  --vivid-btn-disabled-bg: #dfece4;
+  --vivid-btn-disabled-text: #99aca1;
+  --vivid-font-sans: "Interview Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+}
+
+/* Page container (Centering phone canvas on desktop, full screen on mobile) */
+.vivid-viewport {
+  min-height: 100vh;
+  background-color: var(--theme-bg-page, #f5f4ef);
+  font-family: var(--vivid-font-sans);
+  color: var(--vivid-text-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  transition: background-color 0.3s ease;
+}
+
+@media (max-width: 540px) {
+  .vivid-viewport {
+    padding: 0;
+    background-color: var(--vivid-bg-parchment);
+  }
+}
+
+/* Device Shell */
+.vivid-phone-screen {
+  position: relative;
+  width: 100%;
+  max-width: 414px;
+  height: min(896px, calc(100vh - 60px));
+  min-height: 700px;
+  background-color: var(--vivid-bg-parchment);
+  border-radius: 44px;
+  box-shadow: 0 16px 40px -12px var(--theme-primary-shadow, rgba(16, 76, 62, 0.12)), 0 2px 6px rgba(0, 0, 0, 0.04);
+  border: 1px solid var(--vivid-border-subtle, rgba(0, 0, 0, 0.06));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+  user-select: none;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+@media (max-width: 540px) {
+  .vivid-phone-screen {
+    max-width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 100dvh;
+    border-radius: 0;
+    box-shadow: none;
+    border: none;
+  }
+}
+
+/* Mountain illustrations */
+.vivid-mountain-bg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  background-image: var(--theme-mountain-bg, url('/images/start_mountain_bg.svg'));
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+  filter: var(--theme-mountain-filter, none);
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 山体保持画幅比例，通过移动图层和收拢遮罩露出右上角。 */
+.vivid-start-landscape {
+  --wash-motion: 560ms cubic-bezier(0.22, 0.7, 0.24, 1);
+  --wash-edges: linear-gradient(transparent, #000 34px, #000 62%, #000b 77%, transparent 100%);
+  position: absolute;
+  inset: 0 0 auto auto;
+  width: 100%;
+  aspect-ratio: 464 / 600;
+  pointer-events: none;
+  -webkit-mask: var(--wash-edges) top / 100% 100% no-repeat;
+  mask: var(--wash-edges) top / 100% 100% no-repeat;
+  transition: mask-size 460ms cubic-bezier(0.16, 0.9, 0.24, 1);
+}
+
+.vivid-start-wash {
+  position: absolute;
+  inset: 0;
+  background: var(--start-ink) right top / 100% 100% no-repeat;
+  transform-origin: top right;
+  transition: transform var(--wash-motion), opacity 310ms cubic-bezier(0.22, 0.7, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.vivid-start-wash-valley {
+  --start-ink: var(--vivid-start-ink-valley);
+  opacity: 0.88;
+}
+
+.vivid-start-wash-slope {
+  --start-ink: var(--vivid-start-ink-slope);
+  opacity: 0.78;
+}
+
+.vivid-start-wash-ridge {
+  --start-ink: var(--vivid-start-ink-ridge);
+  opacity: 0.76;
+}
+
+@media (max-width: 540px) {
+  .vivid-start-landscape {
+    -webkit-mask-size: 100% min(100%, max(230px, calc(100dvh - 250px)));
+    mask-size: 100% min(100%, max(230px, calc(100dvh - 250px)));
+  }
+}
+
+.is-start-lifted .vivid-start-landscape,
+.vivid-start-landscape.is-lifted {
+  --wash-edges: linear-gradient(to bottom, #000 0%, #000 36%, rgba(0, 0, 0, 0.36) 68%, transparent 100%);
+  -webkit-mask-size: 100% 24%;
+  mask-size: 100% 24%;
+}
+
+.is-start-lifted .vivid-start-wash-valley,
+.vivid-start-landscape.is-lifted .vivid-start-wash-valley {
+  opacity: 0;
+  transform: translateY(-10%);
+}
+
+.is-start-lifted .vivid-start-wash-slope,
+.vivid-start-landscape.is-lifted .vivid-start-wash-slope {
+  opacity: 0.20;
+  transform: translate(0%, -6%) scale(0.92, 0.56);
+}
+
+.is-start-lifted .vivid-start-wash-ridge,
+.vivid-start-landscape.is-lifted .vivid-start-wash-ridge {
+  opacity: 0.30;
+  transform: translate(3%, -12%) rotate(-8deg) scale(0.54, 0.44);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vivid-start-landscape,
+  .vivid-start-wash {
+    transition: none;
+    will-change: auto;
+  }
+}
+
+/* 知情同意页山水 */
+.vivid-mountain-wrap {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.vivid-mountain-layer {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 464 / 600;
+  max-height: 100%;
+  background-image: var(--theme-mountain-bg, url('/images/start_mountain_bg.svg'));
+  background-repeat: no-repeat;
+  background-position: top right;
+  background-size: 100% 100%;
+  pointer-events: none;
+  filter: var(--theme-mountain-filter, none);
+  transform-origin: top right;
+  transition: opacity 0.45s ease, transform 0.5s cubic-bezier(0.2, 0, 0, 1), -webkit-mask-image 0.45s ease, mask-image 0.45s ease;
+}
+
+/* 默认状态（01 首页）：前层浓翠近峰居主导，后层淡墨远影相呼应，底部渐隐入纸底 */
+.vivid-mountain-far {
+  z-index: 1;
+  opacity: 0.35;
+  transform: translate(0, 0) scale(1);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0, 0, 0, 0.55) 76%, rgba(0, 0, 0, 0.15) 88%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0, 0, 0, 0.55) 76%, rgba(0, 0, 0, 0.15) 88%, transparent 98%);
+}
+
+.vivid-mountain-near {
+  z-index: 2;
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0, 0, 0, 0.55) 76%, rgba(0, 0, 0, 0.15) 88%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0, 0, 0, 0.55) 76%, rgba(0, 0, 0, 0.15) 88%, transparent 98%);
+}
+
+/* 02 页内展开主题与知情同意页（.is-expanded / .is-topic-expanded）：
+   初始元素图层推移 + 淡淡的水墨堆叠 + 上下不透明度渐变羽化过渡 */
+.vivid-mountain-wrap.is-expanded .vivid-mountain-layer,
+.vivid-phone-screen.is-topic-expanded .vivid-mountain-layer {
+  /* 上下加不透明度渐变作为过渡：顶部温润淡入，底部自然消融，不贴硬边也不干扰下方内容 */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 6%,
+    rgba(0, 0, 0, 0.8) 14%,
+    #000 22%,
+    #000 60%,
+    rgba(0, 0, 0, 0.5) 78%,
+    transparent 96%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 6%,
+    rgba(0, 0, 0, 0.8) 14%,
+    #000 22%,
+    #000 60%,
+    rgba(0, 0, 0, 0.5) 78%,
+    transparent 96%
+  );
+}
+
+/* 后层图层推移：向右上推进位移，呈淡雅水墨底峰 */
+.vivid-mountain-wrap.is-expanded .vivid-mountain-far,
+.vivid-phone-screen.is-topic-expanded .vivid-mountain-far {
+  transform: translate(24px, -84px) scale(0.92);
+  opacity: 0.16;
+}
+
+/* 前层图层推移：向右上微幅位移，与后层错开，形成两道淡淡的水墨山脊错位堆叠 */
+.vivid-mountain-wrap.is-expanded .vivid-mountain-near,
+.vivid-phone-screen.is-topic-expanded .vivid-mountain-near {
+  transform: translate(10px, -68px) scale(0.95);
+  opacity: 0.22;
+}
+
+/* 兼容单一类名调用，共享展开态水墨推移与上下渐变过渡 */
+.vivid-mountain-start {
+  height: auto;
+  aspect-ratio: 464 / 600;
+  max-height: 100%;
+  background-position: top right;
+  background-size: 100% 100%;
+  -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0, 0, 0, 0.55) 76%, rgba(0, 0, 0, 0.15) 88%, transparent 98%);
+  mask-image: linear-gradient(to bottom, #000 0%, #000 58%, rgba(0, 0, 0, 0.55) 76%, rgba(0, 0, 0, 0.15) 88%, transparent 98%);
+  transform-origin: top right;
+  transition: opacity 0.4s ease, transform 0.45s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.vivid-mountain-start.is-expanded,
+.vivid-phone-screen.is-topic-expanded .vivid-mountain-start {
+  transform: translate(14px, -76px) scale(0.94);
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 60%, transparent 96%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 18%, #000 60%, transparent 96%);
+}
+
+.vivid-mountain-privacy {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 464 / 600;
+  max-height: 100%;
+  background-image: var(--theme-mountain-bg, url('/images/start_mountain_bg.svg'));
+  background-position: top right;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: top right;
+  transform: translate(14px, -76px) scale(0.94);
+  opacity: 0.22;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 6%,
+    rgba(0, 0, 0, 0.8) 14%,
+    #000 22%,
+    #000 60%,
+    rgba(0, 0, 0, 0.5) 78%,
+    transparent 96%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.3) 6%,
+    rgba(0, 0, 0, 0.8) 14%,
+    #000 22%,
+    #000 60%,
+    rgba(0, 0, 0, 0.5) 78%,
+    transparent 96%
+  );
+  transition: opacity 0.4s ease;
+}
+
+/* Status Bar */
+.vivid-status-bar {
+  position: relative;
+  z-index: 10;
+  height: 44px;
+  padding: 12px 28px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  box-sizing: border-box;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: #0f2f25;
+}
+
+.vivid-time {
+  font-family: inherit;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.vivid-status-right {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #0f2f25;
+}
+
+/* Home Indicator Bar */
+.vivid-home-bar-wrap {
+  position: relative;
+  z-index: 10;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 8px;
+  box-sizing: border-box;
+}
+
+.vivid-home-bar {
+  width: 134px;
+  height: 5px;
+  background-color: #143d32;
+  border-radius: 100px;
+}
+
+/* Content Container */
+.vivid-content {
+  position: relative;
+  z-index: 5;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
+
+.vivid-content::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==========================================================================
+   START SCREEN STYLES (01 首页 & 02 页内展开主题)
+   ========================================================================== */
+
+.vivid-start-content {
+  padding: 52px 28px 32px;
+  justify-content: space-between;
+  transition: padding 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.vivid-brand-header {
+  margin-bottom: 36px;
+  transition: margin-bottom 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.vivid-brand-title {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.15;
+  color: var(--vivid-brand-title);
+  transition: font-size 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.vivid-brand-subtitle {
+  margin: 10px 0 0;
+  font-size: 15.5px;
+  letter-spacing: 0.1em;
+  color: var(--vivid-text-sub);
+  font-weight: 400;
+  transition: font-size 0.35s cubic-bezier(0.2, 0, 0, 1), margin-top 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.vivid-form-body {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  margin-top: auto;
+  margin-bottom: 16px;
+  transition: gap 0.35s cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* 编号输入和主题展开共用上抬版式。 */
+.is-start-lifted .vivid-start-content {
+  padding-top: 32px;
+  padding-bottom: 24px;
+}
+
+.is-start-lifted .vivid-brand-header {
+  margin-bottom: 24px;
+}
+
+.is-start-lifted .vivid-brand-title {
+  font-size: 34px;
+}
+
+.is-start-lifted .vivid-brand-subtitle {
+  font-size: 15px;
+  margin-top: 8px;
+}
+
+.is-start-lifted .vivid-form-body {
+  margin-top: 0;
+  gap: 18px;
+}
+
+.vivid-field-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.vivid-field-label {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--vivid-text-title);
+  margin-bottom: 10px;
+}
+
+.vivid-input-pill-wrap {
+  width: 100%;
+}
+
+.vivid-input-pill {
+  width: 100%;
+  height: 52px;
+  display: flex;
+  align-items: center;
+  background-color: var(--vivid-bg-pill);
+  border: none;
+  border-radius: 14px;
+  padding: 0 18px;
+  font-size: 16px;
+  color: var(--vivid-text-main);
+  box-sizing: border-box;
+  outline: none;
+  font-family: inherit;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vivid-input-pill:focus {
+  background-color: var(--vivid-bg-pill-hover);
+  box-shadow: 0 0 0 2px var(--theme-primary-focus, rgba(16, 76, 62, 0.18));
+}
+
+.vivid-select-readonly {
+  display: flex;
+  align-items: center;
+  cursor: default;
+  user-select: none;
+}
+
+.vivid-select-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  text-align: left;
+}
+
+.vivid-select-trigger:hover {
+  background-color: var(--vivid-bg-pill-hover);
+}
+
+.vivid-select-val {
+  font-size: 16px;
+  font-weight: 400;
+  color: var(--vivid-text-main);
+  line-height: normal;
+  display: inline-flex;
+  align-items: center;
+}
+
+.vivid-select-icon {
+  display: flex;
+  align-items: center;
+  color: var(--vivid-text-title);
+}
+
+/* Topic Expanded Panel (02 页内展开) */
+.vivid-topic-expanded-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: vividFadeIn 0.2s ease-out;
+}
+
+@keyframes vividFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.vivid-topic-search-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 14px;
+}
+
+.vivid-search-icon {
+  color: var(--vivid-text-title);
+  flex-shrink: 0;
+}
+
+.vivid-topic-search-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 15.5px;
+  color: var(--vivid-text-main);
+  font-family: inherit;
+}
+
+.vivid-topic-search-input::placeholder {
+  color: var(--vivid-text-muted);
+}
+
+.vivid-collapse-btn {
+  background: transparent;
+  border: none;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vivid-text-title);
+  cursor: pointer;
+  border-radius: 6px;
+}
+
+.vivid-collapse-btn:hover {
+  background-color: var(--theme-primary-light, rgba(0, 0, 0, 0.05));
+}
+
+.vivid-topic-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.vivid-topic-item {
+  width: 100%;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px;
+  border: none;
+  border-radius: 12px;
+  background-color: transparent;
+  color: var(--vivid-text-main);
+  font-size: 15.5px;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: background-color 0.15s ease;
+}
+
+.vivid-topic-item:hover {
+  background-color: var(--vivid-bg-pill-hover);
+}
+
+.vivid-topic-item.active {
+  background-color: var(--vivid-bg-pill);
+  color: var(--vivid-primary);
+  font-weight: 600;
+}
+
+.vivid-topic-check {
+  color: var(--vivid-primary);
+  display: flex;
+  align-items: center;
+}
+
+.vivid-topic-empty {
+  padding: 12px 16px;
+  font-size: 13.5px;
+  color: var(--vivid-text-muted);
+  text-align: center;
+}
+
+.vivid-topic-divider {
+  height: 1px;
+  background-color: var(--vivid-border-subtle);
+  margin: 8px 0 4px;
+}
+
+.vivid-create-topic-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.vivid-create-topic-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--vivid-primary);
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.vivid-create-topic-form {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+.vivid-create-input {
+  flex: 1;
+  height: 46px;
+  border: 1px solid var(--vivid-border-input);
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 0 14px;
+  font-size: 15px;
+  color: var(--vivid-text-main);
+  outline: none;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.vivid-create-input:focus {
+  border-color: var(--vivid-primary);
+  box-shadow: 0 0 0 2px var(--theme-primary-focus, rgba(16, 76, 62, 0.12));
+}
+
+.vivid-create-btn {
+  width: 76px;
+  height: 46px;
+  background-color: transparent;
+  color: var(--vivid-primary);
+  border: 1px solid var(--vivid-primary);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s ease;
+}
+
+.vivid-create-btn:hover {
+  background-color: var(--theme-primary-light, #104b3b0a);
+}
+
+.vivid-start-bottom-action {
+  margin-top: auto;
+  padding-top: 24px;
+  padding-bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+
+.vivid-phone-screen:not(.is-start-lifted) .vivid-start-bottom-action {
+  margin-top: 0;
+}
+
+@media (max-width: 540px) {
+  .vivid-start-bottom-action {
+    padding-bottom: calc(38px + env(safe-area-inset-bottom, 12px));
+  }
+
+  .is-start-lifted .vivid-start-content {
+    padding-top: 28px;
+    padding-bottom: calc(28px + env(safe-area-inset-bottom, 12px));
+  }
+}
+
+.vivid-btn-primary {
+  height: 56px;
+  background-color: var(--vivid-primary);
+  color: #ffffff;
+  border: none;
+  border-radius: 28px;
+  font-size: 17px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+  font-family: inherit;
+  box-sizing: border-box;
+}
+
+.vivid-btn-primary:hover {
+  background-color: var(--vivid-primary-hover);
+}
+
+.vivid-btn-primary:active {
+  transform: scale(0.99);
+}
+
+.vivid-btn-full {
+  width: 100%;
+}
+
+/* ==========================================================================
+   PRIVACY & CONSENT SCREEN STYLES (03 待授权, 04 对话模式, 05 键盘模式)
+   ========================================================================== */
+
+.vivid-consent-content {
+  padding: 24px 0 28px;
+  justify-content: space-between;
+}
+
+.vivid-nav-bar {
+  padding: 4px 24px 8px;
+}
+
+.vivid-nav-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  color: var(--vivid-text-title);
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 4px 0;
+  font-family: inherit;
+}
+
+.vivid-nav-back-btn:hover {
+  opacity: 0.8;
+}
+
+.vivid-consent-header {
+  margin-top: 28px;
+  padding: 0 28px;
+}
+
+.vivid-consent-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--vivid-brand-title);
+}
+
+.vivid-consent-subtitle {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  color: var(--vivid-text-sub);
+}
+
+.vivid-consent-host {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 18px;
+  color: var(--vivid-text-sub);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.vivid-consent-avatar {
+  width: 50px;
+  height: 50px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.vivid-consent-host-text {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.vivid-consent-host-identity {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 9px;
+}
+
+.vivid-consent-host-identity strong {
+  color: var(--vivid-text-title);
+  font-size: 15px;
+}
+
+.vivid-consent-host-text p {
+  margin: 3px 0 0;
+}
+
+.vivid-consent-logo-watermark {
+  position: absolute;
+  top: 28px;
+  right: 24px;
+  width: clamp(64px, 19%, 108px);
+  aspect-ratio: 1;
+  object-fit: contain;
+  opacity: 0.24;
+  mask-image: linear-gradient(155deg, #000 5%, #000a 45%, transparent 100%);
+  pointer-events: none;
+}
+
+/* Rows list */
+.vivid-consent-rows {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  position: relative;
+}
+
+.vivid-consent-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 11px 28px;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.vivid-consent-row::after {
+  content: '';
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 0;
+  height: 1px;
+  background: var(--vivid-border-subtle);
+  transform: scaleY(0.5);
+  transform-origin: bottom;
+}
+
+.vivid-consent-row:last-child::after {
+  display: none;
+}
+
+.vivid-clickable-row {
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.vivid-clickable-row:hover {
+  background-color: var(--vivid-bg-pill-hover);
+}
+
+.vivid-consent-icon-box {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: var(--vivid-bg-pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--vivid-primary);
+  flex-shrink: 0;
+}
+
+.vivid-consent-text-box {
+  flex: 1;
+  min-width: 0;
+}
+
+.vivid-consent-row-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--vivid-text-title);
+  line-height: 1.25;
+}
+
+.vivid-consent-row-desc {
+  font-size: 12.5px;
+  color: var(--vivid-text-sub);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+
+.vivid-consent-row-arrow {
+  color: var(--vivid-text-sub);
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.vivid-consent-row-action {
+  flex-shrink: 0;
+}
+
+.vivid-btn-auth {
+  height: 32px;
+  padding: 0 16px;
+  background-color: transparent;
+  border: 1px solid var(--vivid-primary);
+  border-radius: 8px;
+  color: var(--vivid-primary);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+}
+
+.vivid-btn-auth:hover {
+  background-color: var(--theme-primary-light, #eaf3ee);
+}
+
+.vivid-auth-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--vivid-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* Agreement Checkbox */
+.vivid-agreement-row {
+  padding: 16px 28px 0;
+}
+
+.vivid-checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  font-size: 14px;
+  color: #183a2f;
+}
+
+.vivid-hidden-checkbox {
+  position: absolute;
+  opacity: 0;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+
+.vivid-custom-checkbox {
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--vivid-border-input);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: all 0.15s ease;
+  box-sizing: border-box;
+}
+
+.vivid-custom-checkbox.checked {
+  background-color: var(--vivid-primary);
+  border-color: var(--vivid-primary);
+  color: #ffffff;
+}
+
+.vivid-check-svg {
+  stroke-width: 2.8;
+}
+
+.vivid-agreement-text {
+  line-height: 1.4;
+  color: var(--vivid-text-main);
+}
+
+.vivid-agreement-link {
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--vivid-primary);
+  font-weight: 500;
+  font-size: inherit;
+  font-family: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+/* Bottom Action Bar */
+.vivid-bottom-action-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 24px 0;
+  margin-top: auto;
+}
+
+.vivid-mode-pill-container {
+  flex: 1;
+  height: 52px;
+  background-color: var(--vivid-bg-pill);
+  border-radius: 26px;
+  padding: 4px;
+  display: flex;
+  gap: 4px;
+  box-sizing: border-box;
+}
+
+.vivid-mode-pill-btn {
+  flex: 1;
+  height: 100%;
+  border: none;
+  border-radius: 22px;
+  background-color: transparent;
+  color: var(--vivid-primary);
+  font-size: 14.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vivid-mode-pill-btn.active {
+  background-color: var(--vivid-primary);
+  color: #ffffff;
+  box-shadow: 0 2px 8px var(--theme-primary-shadow, rgba(16, 76, 62, 0.2));
+}
+
+.vivid-btn-start {
+  width: 114px;
+  height: 52px;
+  border-radius: 22px;
+  border: none;
+  font-size: 15.5px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: inherit;
+  box-sizing: border-box;
+  transition: all 0.2s ease;
+}
+
+.vivid-btn-start.disabled {
+  background-color: var(--vivid-btn-disabled-bg);
+  color: var(--vivid-btn-disabled-text);
+  cursor: not-allowed;
+}
+
+.vivid-btn-start.enabled {
+  background-color: var(--vivid-primary);
+  color: #ffffff;
+  cursor: pointer;
+  box-shadow: 0 4px 14px var(--theme-primary-shadow, rgba(16, 76, 62, 0.24));
+}
+
+.vivid-btn-start.is-busy {
+  background-color: var(--vivid-primary);
+  color: #ffffff;
+  cursor: wait;
+  opacity: 0.92;
+  box-shadow: 0 4px 14px var(--theme-primary-shadow, rgba(16, 76, 62, 0.24));
+}
+
+.vivid-spinner {
+  animation: vividSpin 0.8s linear infinite;
+}
+
+@keyframes vividSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.vivid-btn-start.enabled:hover {
+  background-color: var(--vivid-primary-hover);
+}
+
+.vivid-btn-start.enabled:active {
+  transform: scale(0.98);
+}
+
+.vivid-bottom-switch-hint {
+  text-align: center;
+  color: var(--vivid-text-muted);
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   RESEARCH DETAILS MODAL / BOTTOM SHEET
+   ========================================================================== */
+
+.vivid-modal-backdrop {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(10, 30, 24, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  animation: vividFadeIn 0.2s ease;
+}
+
+.vivid-modal-card {
+  width: 100%;
+  max-height: 85%;
+  background-color: #ffffff;
+  border-top-left-radius: 24px;
+  border-top-right-radius: 24px;
+  padding: 16px 24px 28px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  animation: vividSlideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes vividSlideUp {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.vivid-modal-drag-indicator {
+  width: 36px;
+  height: 4px;
+  background-color: #dbe4df;
+  border-radius: 100px;
+  margin: 0 auto 16px;
+}
+
+.vivid-modal-title {
+  margin: 0 0 14px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--vivid-brand-title);
+}
+
+.vivid-modal-content {
+  overflow-y: auto;
+  flex: 1;
+  padding-right: 4px;
+  margin-bottom: 20px;
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: #496356;
+}
+
+.vivid-modal-content h4 {
+  margin: 12px 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--vivid-text-title);
+}
+
+.vivid-modal-content p {
+  margin: 0 0 10px;
+}
+
+.vivid-modal-close-btn {
+  height: 48px;
+  border-radius: 24px;
+  font-size: 16px;
+}
+
+/* ==========================================================================
+   MULTI-SCREEN SPEC PREVIEW CONTAINER (FOR REFERENCE / PROTOTYPE / COMPARISON)
+   ========================================================================== */
+
+.vivid-spec-gallery {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 36px;
+  padding: 32px 16px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.vivid-spec-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.vivid-spec-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #496356;
+  letter-spacing: 0.05em;
+}
+
+.vivid-spec-note {
+  font-size: 12px;
+  color: #889a91;
+  text-align: right;
+  width: 100%;
+}
+
+/* ==========================================================================
+   DESIGN SPEC GALLERY EXTRA STYLES
+   ========================================================================== */
+
+.vivid-spec-page {
+  min-height: 100vh;
+  background-color: var(--theme-bg-page, #edece6);
+  font-family: var(--vivid-font-sans);
+  color: var(--vivid-text-main);
+  display: flex;
+  flex-direction: column;
+}
+
+.vivid-spec-topbar {
+  height: 60px;
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--vivid-border-subtle, #e2ece5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 32px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.vivid-spec-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.vivid-spec-brand strong {
+  font-size: 16px;
+  color: var(--vivid-primary);
+  font-weight: 700;
+}
+
+.vivid-spec-brand span {
+  font-size: 12px;
+  color: var(--vivid-text-muted, #748c80);
+}
+
+.vivid-spec-tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.vivid-spec-tab {
+  border: 1px solid var(--vivid-border-input, #d8e4dc);
+  background: transparent;
+  color: var(--vivid-text-title, #3b574a);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.vivid-spec-tab.active {
+  background-color: var(--vivid-primary);
+  border-color: var(--vivid-primary);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.vivid-spec-exit {
+  margin-left: 12px;
+  color: var(--vivid-primary);
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.vivid-spec-exit:hover {
+  text-decoration: underline;
+}
+
+.vivid-spec-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  width: 100%;
+  margin-bottom: 48px;
+}
+
+.vivid-spec-section-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #274538;
+}
+
+.vivid-spec-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.vivid-spec-item .vivid-phone-screen.standalone {
+  box-shadow: 0 20px 48px -12px rgba(16, 76, 62, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.canvas-prototype-phone-wrap {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  padding: 16px 0;
+}
+
+.vivid-topic-search-row .vivid-create-btn { flex:none; width:60px; height:36px; }

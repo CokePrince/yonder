@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.venv-*/
+*.egg-info/
+build/
+dist/
+
+# Node
+node_modules/
+*.tsbuildinfo
+.vite/
+
+# Secrets & local data
+.env
+.env.*
+!.env.example
+shared/api-keys.env
+data/
+test-results/
+*.log
+.vscode/
+.tools/
+

@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "01 LocalPolicyContext local draft aligned with PRD v0.7",
+  "type": "object",
+  "required": ["current_input"],
+  "additionalProperties": false,
+  "properties": {
+    "progress": {"type": "object", "additionalProperties": false, "properties": {"marginal_gain": {"enum": ["high", "medium", "low", "unknown"]}, "evidence_status": {"enum": ["pending", "available"]}, "priority_gap": {"type": ["string", "null"]}, "phase_hint": {"enum": ["OPENING", "EXPLORATION", "FOCUSED", "WRAP_UP", null]}, "evidence_anchors": {"type": "array", "maxItems": 2, "items": {"type": "string"}}}},
+    "session_control": {"type": "object", "additionalProperties": false, "properties": {"lifecycle": {"enum": ["PRE_SESSION", "ACTIVE", "WRAPPING_UP", "ENDED", "WITHDRAWN"]}, "wrap_up_event_id": {"type": ["string", "null"]}}},
+    "current_input": {"$ref": "#/$defs/input"},
+    "study_context": {"type": "object", "additionalProperties": false, "properties": {"topic": {"type": "string"}, "purpose": {"type": "string"}, "interview_guide": {"type": "string"}}},
+    "active_component": {"type": "object", "required": ["component_instance_id", "component_id"], "additionalProperties": false, "properties": {"component_instance_id": {"type": "string"}, "component_id": {"enum": ["C02", "C03", "C04", "C05", "C06", "C07a", "C07b", "C07m", "C08", "C09", "C10", "C11", "C12"]}, "choices": {"type": "array", "items": {"type": "string"}}, "candidate_text": {"type": "string"}, "config": {"type": "object"}, "data": {"type": "object"}}},
+    "recent_dialogue": {"type": "array", "items": {"$ref": "#/$defs/turn"}},
+    "recent_decisions": {"type": "array", "items": {"$ref": "#/$defs/decision"}},
+    "effective_evidence": {"type": "array", "items": {"type": "object"}},
+    "covered_summary": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["topic", "summary"], "properties": {"topic": {"type": "string"}, "summary": {"type": "string"}}}},
+    "completed_components": {"type": "array", "items": {"type": "string"}},
+    "derived_context_status": {"enum": ["validated", "quarantined"]},
+    "context_warnings": {"type": "array", "items": {"type": "string"}},
+    "strategy": {"type": ["object", "null"]},
+    "knowledge_profile": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "kb_id": {"type": "string"}, "kb_version": {"type": "string"},
+        "domain": {"type": "string"}, "description": {"type": "string"},
+        "language": {"type": "string"}
+      }
+    },
+    "domain_knowledge": {"type": "array", "items": {"type": "object"}},
+    "interaction_policy": {
+      "type": "object",
+      "properties": {
+        "default": {"const": "natural_conversation"},
+        "component_triggers": {"type": "array", "uniqueItems": true, "items": {"enum": ["T1", "T2"]}},
+        "components_available": {"type": "boolean"},
+        "willing_to_use_aids": {"type": "boolean"}
+      }
+    }
+  },
+  "$defs": {
+    "input": {
+      "type": "object", "required": ["event_id", "kind", "text"],
+      "properties": {
+        "event_id": {"type": "string", "minLength": 1},
+        "kind": {"enum": ["text", "final_transcript", "corrected_transcript", "correction", "component_action", "session_opening"]},
+        "text": {"type": "string"},
+        "supersedes_event_id": {"type": "string", "minLength": 1}
+      },
+      "additionalProperties": false
+    },
+    "turn": {
+      "type": "object", "required": ["event_id", "speaker", "text"],
+      "properties": {
+        "event_id": {"type": "string", "minLength": 1},
+        "speaker": {"enum": ["participant", "interviewer", "assistant"]},
+        "text": {"type": "string"},
+        "supersedes_event_id": {"type": "string", "minLength": 1},
+        "superseded": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object", "required": ["decision_id", "execution_receipts", "outcome"],
+      "properties": {
+        "decision_id": {"type": "string", "minLength": 1},
+        "outcome": {"type": "string", "minLength": 1},
+        "execution_receipts": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "required": ["event_id", "status"],
+            "properties": {
+              "event_id": {"type": "string", "minLength": 1},
+              "status": {"enum": ["requested", "exposed", "dispatched", "succeeded", "rendered", "not_shown", "skipped", "edited", "submitted", "failed", "interrupted", "denied"]},
+              "tool_call_id": {"type": "string", "minLength": 1},
+              "name": {"type": "string", "minLength": 1}
+            }
+          }
+        }
+      }
+    }
+  }
+}

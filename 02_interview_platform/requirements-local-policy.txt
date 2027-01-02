@@ -1,0 +1,4 @@
+# Optional same-process module coupling; run from this project directory.
+-e ../01_local_policy
+-e ../04_interview_intelligence
+# Optional topic knowledge: pip install -e ../03_domain_knowledge

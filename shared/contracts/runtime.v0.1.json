@@ -1,0 +1,166 @@
+{
+  "index_version": "0.1",
+  "updated_at": "2026-11-11",
+  "deployment": "modular_monolith",
+  "path_base": "workspace_root",
+  "interfaces": {
+    "local_policy_context": {
+      "producer": "05",
+      "consumer": "01",
+      "schema": "01_local_policy/src/local_policy/resources/local_policy_context.schema.json",
+      "producer_types": "04_interview_intelligence/contracts/models.py",
+      "model_view": "ContextEnvelope.for_model()",
+      "optional_knowledge_profile": "01_local_policy/src/local_policy/resources/local_policy_context.schema.json",
+      "optional_study_context": ["topic", "purpose"],
+      "optional_derived_context_status": ["validated", "quarantined"],
+      "optional_progress": "ProgressView",
+      "runtime_session_control_owner": "02"
+    },
+    "local_turn_result": {
+      "producer": "01",
+      "consumer": "02",
+      "schema": "01_local_policy/src/local_policy/resources/local_turn_result.schema.json",
+      "entrypoint": "local_policy.decide"
+    },
+    "committed_l0_read": {
+      "producer": "02",
+      "consumer": "05",
+      "implementation": "04_interview_intelligence/adapters/platform02.py",
+      "entrypoint": "Platform02Reader.buildLocalContext",
+      "event_sequence_mapping": {"event_seq": "sequence_no"},
+      "historical_schemas": [
+        "02_interview_platform/schemas/interview_event.schema.json",
+        "02_interview_platform/schemas/interview_event.v0.2.schema.json"
+      ],
+      "native_event_schema": "02_interview_platform/schemas/interview_event.v0.3.schema.json",
+      "component_event_schema": "02_interview_platform/schemas/interview_event.v0.4.schema.json",
+      "control_event_schema": "02_interview_platform/schemas/interview_event.v0.5.schema.json",
+      "transaction_rule": "commit_before_reader_call_outside_mutate_lock"
+    },
+    "native_tool_execution": {
+      "owner": "02",
+      "implementation": "02_interview_platform/backend/app/local_loop.py",
+      "tools": ["fetch_evidence_detail", "show_component", "submit_component"],
+      "language_component_execution": "02_interview_platform/backend/app/component_input.py",
+      "argument_validation_owner": "02",
+      "invalid_arguments": "native_denied_receipt_and_same_turn_correction",
+      "explicit_aid_button": "named_show_component_first_step",
+      "supported_component": {"component_id": "C03", "component_version": "0.1", "trigger_type": "T1"},
+      "supported_components": [
+        {"component_id": "C02", "component_version": "0.1", "trigger_type": "T1"},
+        {"component_id": "C02", "component_version": "0.1", "trigger_type": "T2"},
+        {"component_id": "C03", "component_version": "0.1", "trigger_type": "T1"},
+        {"component_id": "C04", "component_version": "0.1", "trigger_type": "T2"},
+        {"component_id": "C05", "component_version": "0.1", "trigger_type": "T1"},
+        {"component_id": "C06", "component_version": "0.1", "trigger_type": "T2"},
+        {"component_id": "C07a", "component_version": "0.1", "trigger_type": "T2"},
+        {"component_id": "C07b", "component_version": "0.1", "trigger_type": "T2"},
+        {"component_id": "C08", "component_version": "0.1", "trigger_type": "T2"},
+        {"component_id": "C09", "component_version": "0.1", "trigger_type": "T1"},
+        {"component_id": "C10", "component_version": "0.1", "trigger_type": "T1"},
+        {"component_id": "C11", "component_version": "0.1", "trigger_type": "T2"},
+        {"component_id": "C12", "component_version": "0.1", "trigger_type": "T2"}
+      ],
+      "component_data_contract": "02_interview_platform/backend/app/component_contracts.py",
+      "media_inspection": "02_interview_platform/backend/app/media.py",
+      "media_metadata": ["duration_seconds", "container", "streams"],
+      "optional_grouping_fields": ["ungrouped"],
+      "component_specification": "02_interview_platform/docs/COMPONENT_DATA_FLOW.md",
+      "media_endpoints": ["/api/sessions/{sid}/media/upload", "/api/sessions/{sid}/media/{asset_id}"],
+      "component_action_endpoint": "/api/sessions/{sid}/components/{instance_id}/actions",
+      "correlation_fields": ["decision_id", "tool_call_id"],
+      "dispatch_implies_browser_render": false
+    },
+    "domain_retrieval": {
+      "producer": "03",
+      "consumers": ["02", "05", "04"],
+      "entrypoint": "domain_knowledge.RetrievalClient.retrieve",
+      "description_entrypoint": "domain_knowledge.RetrievalClient.describe",
+      "resource_entrypoint": "domain_knowledge.RetrievalClient.resource",
+      "asset_entrypoint": "domain_knowledge.RetrievalClient.asset",
+      "session_resolver": "Platform02Reader.knowledge_for_session",
+      "session_binding": "study.knowledge_binding",
+      "unknown_topic": "no_knowledge_provider",
+      "provider_protocol": "04_interview_intelligence/contracts/knowledge.py",
+      "host_configuration": "02_interview_platform/backend/app/knowledge_provider.py",
+      "research_endpoints": "02_interview_platform/docs/API_CONTRACT.md",
+      "specification": "03_domain_knowledge/docs/01_integration_contract.md",
+      "purposes": ["local_context", "planner", "research"],
+      "locator_mapping": {"source_locator": "locator"},
+      "private_session_evidence": false
+    },
+    "strategy_candidate": {
+      "producer": "04",
+      "consumer": "05",
+      "producer_types": "04_interview_intelligence/contracts/models.py",
+      "schema_type": "StrategyNoteCandidate",
+      "status": "validated_and_published_by_05"
+    },
+    "background_planning": {
+      "owner": "05",
+      "planner": "04_interview_intelligence/global_planner/__init__.py",
+      "scheduler": "04_interview_intelligence/scheduler/__init__.py",
+      "store": "04_interview_intelligence/scheduler/store.py",
+      "tables": ["intelligence_tasks", "intelligence_strategies", "intelligence_curations"],
+      "host_database": "02",
+      "realtime_waits_for_planner": false,
+      "curator_status": "implemented"
+    },
+    "evidence_curation": {
+      "owner": "05",
+      "host_configuration": "02_interview_platform/backend/app/local_loop.py",
+      "implementation": "04_interview_intelligence/context_evidence/curator/curator.py",
+      "producer_types": "04_interview_intelligence/contracts/models.py",
+      "schema_type": "CuratorCandidate",
+      "store": "04_interview_intelligence/scheduler/store.py",
+      "table": "intelligence_curations",
+      "context_entrypoint": "Platform02Reader.buildLocalContext",
+      "tool_entrypoint": "Platform02Reader.fetch_evidence_detail",
+      "claim_id_prefix": "curator:",
+      "projected_status": "proposed",
+      "legacy_claim_ledger_migrated": false
+    },
+    "voice_session": {
+      "owner": "02",
+      "implementation": "02_interview_platform/backend/app/voice.py",
+      "worker": "02_interview_platform/voice/local_worker.py",
+      "specification": "02_interview_platform/docs/VOICE_STATUS.md",
+      "endpoint": "/api/sessions/{sid}/livekit-token",
+      "deployment_scope": "single_host_loopback"
+    },
+    "progress_projection": {
+      "owner": "05",
+      "implementation": "04_interview_intelligence/context_evidence/progress.py",
+      "producer_types": "04_interview_intelligence/contracts/models.py",
+      "schema_types": [
+        "EvidenceUnitView",
+        "ProgressSnapshot"
+      ],
+      "storage": "replay_from_l0_and_existing_curation_history",
+      "offline_validation_implemented": false,
+      "specification": "shared/docs/VEU_PROGRESS_AND_CLOSURE.md"
+    },
+    "session_control": {
+      "owner": "02",
+      "native_tool": "session_control",
+      "schema_factory": "02_interview_platform/backend/app/session_control.py",
+      "feature_flag": "ADAPTIVE_CLOSURE_ENABLED",
+      "enabled_by_default": false,
+      "actions": [
+        "offer_wrap_up",
+        "resume",
+        "end"
+      ],
+      "lifecycle": [
+        "PRE_SESSION",
+        "ACTIVE",
+        "WRAPPING_UP",
+        "ENDED",
+        "WITHDRAWN"
+      ],
+      "termination_event": "session.ended",
+      "voice_completion_event": "assistant.speech.completed",
+      "voice_completion_endpoint": "/api/sessions/{sid}/voice/completion"
+    }
+  }
+}

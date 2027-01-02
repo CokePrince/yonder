@@ -1,0 +1,301 @@
+/* Shared interactive surfaces: Choice combobox popover, modal Sheet scroll/sticky footer, Details/Summary, and scrollbars. */
+.choice > span {
+  flex: 1;
+  min-width: 0;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.choice.has-icon {
+  gap: 8px;
+}
+.choice > svg {
+  flex-shrink: 0;
+}
+.choice > svg:last-child,
+summary::after {
+  transition: transform 0.32s var(--curve);
+}
+.choice:focus-visible,
+.choice[aria-expanded='true'],
+textarea:focus-visible,
+input:not([type='checkbox'], [type='range']):focus-visible {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px #047a6f18;
+}
+.searchbox input:focus-visible {
+  box-shadow: none !important;
+}
+.choice[aria-expanded='true'] > svg:last-child {
+  transform: rotate(180deg);
+}
+.choice-menu {
+  position: fixed;
+  inset: auto;
+  z-index: 100;
+  margin: 0;
+  border: 1px solid #dce4de;
+  border-radius: 16px;
+  color: var(--dark);
+  padding: 6px;
+  background: #fffffc;
+  box-shadow:
+    0 4px 10px -5px #18352918,
+    0 16px 38px -9px #1b41312c;
+  overflow: auto;
+  overscroll-behavior: contain;
+  font-size: 14px;
+  transform-origin: top;
+  animation: settle 0.25s var(--curve);
+}
+.choice-menu[data-side='above'] {
+  transform-origin: bottom;
+}
+.choice-menu [role='option'] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  line-height: 1.45;
+  cursor: pointer;
+  padding: 10px 12px;
+  min-height: 41px;
+  border-radius: 10px;
+  transition: background-color 0.14s;
+}
+.choice-menu [aria-disabled='true'] {
+  opacity: 0.46;
+  cursor: default;
+}
+.choice-menu [data-active='true'] {
+  background: var(--side);
+}
+.choice-menu [aria-selected='true'] {
+  background: #e1f1eb;
+  color: #006a60;
+  font-weight: 580;
+}
+.choice-heading {
+  display: none;
+}
+@keyframes settle {
+  from {
+    opacity: 0.35;
+    transform: scale(0.98, 0.92);
+    filter: blur(2px);
+  }
+}
+@media (max-width: 600px) {
+  .choice-menu {
+    padding: 9px 10px max(10px, env(safe-area-inset-bottom));
+    border-radius: 23px;
+    animation: rise 0.24s var(--curve);
+  }
+  .choice-menu::backdrop {
+    background: #15231f49;
+  }
+  .choice-menu [role='option'] {
+    min-height: 48px;
+    border-radius: 14px;
+    font-size: 15px;
+  }
+  .choice-heading {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 10px 12px 14px;
+  }
+  .choice-heading:before {
+    content: '';
+    display: block;
+    width: 36px;
+    height: 4px;
+    border-radius: 4px;
+    background: #d5dbd7;
+    margin: -7px auto 14px;
+  }
+}
+
+/* Only the inset content area scrolls. The frame and the dismiss control stay put. */
+.sheet {
+  --pad: 32px;
+  --foot: 24px;
+  background: var(--paper);
+  overflow: hidden;
+}
+.sheet-body {
+  display: flex;
+  flex-direction: column;
+  max-height: inherit;
+  padding: 0;
+}
+.sheet-top {
+  flex: none;
+  padding: 26px var(--pad) 14px;
+  margin: 0;
+}
+.sheet-scroll {
+  margin-inline: 8px;
+  padding: 8px calc(var(--pad) - 8px) var(--foot);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding: 14px 0;
+  min-height: 0;
+  scrollbar-color: #becac4 transparent;
+  scrollbar-width: thin;
+}
+.sheet-scroll:has(.actions) {
+  scroll-padding-bottom: 100px;
+  padding-bottom: 0;
+}
+.sheet-scroll .actions {
+  position: sticky;
+  z-index: 3;
+  bottom: 0;
+  background: var(--paper);
+  box-shadow: 0 -8px 12px -8px var(--paper);
+  padding: 16px 0 var(--foot);
+}
+.sheet .code-list,
+.sheet .results {
+  max-height: none;
+  overflow: visible;
+}
+@supports selector(::-webkit-scrollbar) {
+  .sheet-scroll,
+  .pop-list,
+  .choice-menu,
+  .review-list,
+  textarea,
+  .evidence-pane {
+    scrollbar-color: auto;
+    scrollbar-width: auto;
+  }
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #c6d0ca;
+    background-clip: padding-box;
+    border: 1px solid transparent;
+    border-radius: 10px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94ada1;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+    margin: 10px;
+  }
+  ::-webkit-scrollbar-button {
+    display: none;
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+}
+summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: space-between;
+  list-style: none;
+  min-height: 38px;
+  border-radius: 8px;
+}
+summary::-webkit-details-marker {
+  display: none;
+}
+summary::after {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.6px 1.6px 0;
+  transform: translateY(-2px) rotate(45deg);
+  margin-right: 6px;
+}
+details[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+details[open] > :not(summary) {
+  animation: rise 0.28s var(--curve);
+}
+.form details {
+  background: #eff3ed;
+  border-radius: 14px;
+  padding: 3px 15px;
+}
+.form details[open] {
+  padding-bottom: 11px;
+}
+.form details[open] summary {
+  border-bottom: 1px solid #dae4db;
+  padding-block: 9px;
+}
+.form .inside {
+  gap: 14px;
+}
+input[type='file']::file-selector-button {
+  border: none;
+  border-radius: 10px;
+  padding: 6px 10px;
+  background: var(--mint);
+  color: #006c63;
+  font: inherit;
+  cursor: pointer;
+}
+input[type='number'] {
+  appearance: textfield;
+}
+input[type='number']::-webkit-inner-spin-button {
+  appearance: none;
+}
+textarea {
+  resize: none;
+  field-sizing: content;
+  max-height: 30dvh;
+}
+@media (max-width: 700px) {
+  .sheet {
+    --pad: var(--gutter);
+    --foot: max(16px, env(safe-area-inset-bottom));
+  }
+  .sheet-top {
+    padding-top: 20px;
+    padding-bottom: 10px;
+  }
+  .sheet-scroll {
+    margin-inline: 4px;
+    padding-inline: calc(var(--pad) - 4px);
+  }
+  .sheet.wide .sheet-body {
+    height: 100%;
+  }
+  .sheet-scroll .actions {
+    padding-top: 12px;
+  }
+  .form .checks {
+    grid-template-columns: 1fr;
+  }
+  .form .check {
+    min-height: 26px;
+  }
+}
+@media (max-height: 520px) {
+  .sheet-top {
+    padding-block: 10px 6px;
+  }
+  .sheet-top h2 {
+    font-size: 19px;
+  }
+  .sheet-scroll .actions {
+    padding-block: 9px;
+  }
+  .sheet {
+    max-height: 98dvh;
+  }
+}

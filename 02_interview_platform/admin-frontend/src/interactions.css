@@ -1,0 +1,281 @@
+/* Studio-specific print/trial/timeline interactions (shared Choice/Sheet/Details live in @yonder/studio-ui/interactions.css). */
+
+/* A preview rehearses the operation. In the trial its geometry follows the answer instead. */
+.trial-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.trial-head .print {
+  display: none;
+}
+.print :is(rect, path, circle) {
+  transform-box: fill-box;
+  transform-origin: center;
+  transition:
+    transform 0.52s cubic-bezier(0.24, 0.93, 0.26, 1.14),
+    opacity 0.34s var(--curve),
+    rx 0.36s var(--curve);
+}
+
+.print .seed,
+.print .bar {
+  transform-box: view-box;
+}
+
+.print.sequence rect {
+  transition-timing-function: var(--curve);
+}
+
+button:is(:hover, :focus-visible, [data-playing="true"]) > .pair circle:first-child,
+.pair[data-side='0'] circle:first-child {
+  transform: translateX(11px) scale(1.24);
+}
+
+button:is(:hover, :focus-visible, [data-playing="true"]) > .pair .alt,
+.pair[data-side='0'] .alt {
+  transform: translateX(26px) scale(0.62);
+  opacity: 0.52;
+}
+
+.pair[data-side='1'] .alt {
+  transform: translateX(-11px) scale(1.24);
+}
+
+.pair[data-side='1'] circle:first-child {
+  transform: translateX(-26px) scale(0.62);
+  opacity: 0.52;
+}
+
+button:is(:hover, :focus-visible, [data-playing="true"]) > .sequence rect:first-child {
+  transform: translate(24px, 45px);
+}
+
+button:is(:hover, :focus-visible, [data-playing="true"]) > .sequence rect:nth-child(2) {
+  transform: translate(-17px, -45px);
+}
+
+button:is(:hover, :focus-visible, [data-playing="true"]) > .cluster circle:nth-child(1) {
+  transform: translate(-28px, 24px) scale(0.78);
+}
+
+button:is(:hover, :focus-visible, [data-playing="true"]) > .cluster circle:nth-child(3) {
+  transform: translate(-72px, -73px) scale(0.76);
+}
+
+button:is(:hover, :focus-visible, [data-playing="true"]) > .cluster circle:nth-child(2) {
+  transform: translate(70px, 2px);
+}
+
+button:is(:hover, :focus-visible, [data-playing="true"]) > .cluster circle:nth-child(4) {
+  transform: translate(10px, 28px) scale(1.18);
+}
+
+button:is(:hover, :focus-visible) > .point .alt {
+  transform: translate(-34px, 13px) scale(0.82);
+}
+
+.print[data-active='true']:is(.device, .point, .direction) svg > .alt {
+  opacity: 0.16;
+  transform: scale(0.65);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .location-wave {
+    animation: spread 0.7s var(--curve) both;
+  }
+}
+
+@keyframes spread {
+  from {
+    opacity: 0.9;
+    scale: 1;
+  }
+  to {
+    opacity: 0;
+    scale: 3.8;
+  }
+}
+
+button:is(:hover, :focus-visible) > .path .alt,
+.path[data-active='true'] .alt {
+  transform: translate(-146px, 0) scale(0.78);
+}
+
+button:is(:hover, :focus-visible, [data-playing="true"]) > .mirror path:first-child,
+.mirror[data-active='true'] path:first-child {
+  transform: translateX(12px);
+}
+
+button:is(:hover, :focus-visible, [data-playing="true"]) > .mirror .alt,
+.mirror[data-active='true'] .alt {
+  transform: translateX(-12px);
+}
+
+button:is(:hover, :focus-visible) > .media .alt {
+  transform: translateX(30px) scale(0.74);
+}
+
+button:is(:hover, :focus-visible) > .edit .alt,
+.edit[data-active='true'] .alt {
+  transform: translate(-48px, 18px) rotate(28deg);
+}
+
+button:is(:hover, :focus-visible) > .plus .alt,
+.plus[data-active='true'] .alt {
+  transform: rotate(90deg) translateX(-38px);
+}
+
+button:is(:hover, :focus-visible) > .device .alt {
+  transform: translate(-48px, 6px) scale(0.67);
+}
+
+button:is(:hover, :focus-visible) > .direction path {
+  transform: rotate(58deg) translateY(-18px);
+}
+
+button:is(:hover, :focus-visible) > .model .alt,
+.model[data-active='true'] .alt {
+  transform: translateX(-62px);
+}
+
+button:is(:hover, :focus-visible) > .summary rect,
+.summary[data-active='true'] rect {
+  transform: translateY(-14px) scaleX(0.86);
+}
+
+.print[data-state='skipped'] svg {
+  opacity: 0.36;
+  filter: grayscale(1);
+}
+
+.print[data-state='confirmed'] {
+  border-radius: 50px;
+  transition: border-radius 0.46s var(--curve);
+}
+.trial-result {
+  animation: clarify 0.38s var(--curve) both;
+}
+.trial-result > svg {
+  animation: rise 0.42s var(--curve);
+}
+.twins button {
+  flex-direction: column;
+  align-items: start;
+  position: relative;
+  gap: 12px;
+  justify-content: center;
+}
+.twins button:before {
+  content: '';
+  display: block;
+  width: 11px;
+  height: 11px;
+  background: #009785;
+  border-radius: 50%;
+}
+.twins button + button:before {
+  background: #f36943;
+}
+.twins button + button[aria-pressed='true'] {
+  background: #fdf0e9;
+  color: #964626;
+  border-color: #bd5c2d;
+}
+.twins svg {
+  position: absolute;
+  right: 13px;
+  top: 13px;
+}
+.trial .choices button[aria-pressed='true'] {
+  border-radius: 20px;
+  transition:
+    border-radius 0.36s var(--curve),
+    background-color 0.24s;
+}
+@media (max-width: 720px) {
+  .trial-head .print {
+    display: block;
+    width: 69px;
+    aspect-ratio: 1.5;
+    flex: none;
+    border-radius: 13px;
+  }
+  .trial-head {
+    gap: 7px;
+  }
+  .trial-head small {
+    font-size: 11px;
+  }
+  .trial-head .print[data-state='confirmed'] {
+    border-radius: 24px;
+  }
+  .tryit .line {
+    gap: 4px;
+  }
+  .tryit .line .quiet {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .trial-sheet .sheet-top {
+    padding-bottom: 7px;
+  }
+}
+.timeline article.notice {
+  position: relative;
+  background: #e7f2eb;
+  border: 0;
+  box-shadow: inset 3px 0 #138579;
+  animation: clarify 0.46s var(--curve) both;
+  padding-inline: 20px;
+}
+.timeline article.notice small {
+  color: #006c62;
+}
+.sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-left: 18px;
+  position: relative;
+  margin-top: 9px;
+}
+.sources:before {
+  content: '';
+  position: absolute;
+  left: 4px;
+  top: -2px;
+  width: 9px;
+  height: 20px;
+  border: solid #99bbad;
+  border-width: 0 0 1px 1px;
+  border-bottom-left-radius: 8px;
+}
+.topic-citation {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--teal);
+  font-size: 12px;
+  background: #e8f2eb;
+  border-radius: 12px;
+  min-height: 30px;
+  padding: 5px 11px;
+  line-height: 1.5;
+  text-decoration: none;
+}
+.topic-citation:hover {
+  background: #d3ebe1;
+}
+.merge-preview {
+  margin-top: 12px;
+  padding: 14px;
+  background: #fff;
+  border-radius: 14px;
+}
+.merge-preview p {
+  margin: 8px 0 15px;
+}
+.merge-preview .tools {
+  justify-content: flex-end;
+}

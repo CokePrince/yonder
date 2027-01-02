@@ -1,0 +1,308 @@
+.arrival {
+  --lake: #009b8d;
+  --sage: #85b7a6;
+  --deep: #17384a;
+  --cinnabar: #ff6337;
+  --spring: cubic-bezier(.36, .02, .21, 1);
+  --beat: 2.4s;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  min-height: 172px;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--sub);
+}
+/* Let fast reads finish without flashing an illustration. Never hold up the result. */
+@media (prefers-reduced-motion: no-preference) {
+  .arrival[data-deferred] {
+    animation: arrival-reveal 160ms ease-out 240ms backwards;
+  }
+}
+@keyframes arrival-reveal {
+  from { opacity: 0; }
+}
+.arrival-art {
+  display: block;
+  width: min(180px, 80%);
+  height: auto;
+  fill: var(--lake);
+  isolation: isolate;
+  pointer-events: none;
+}
+/* Anchor page-level waits below the toolbar, leaving dialogs at their natural height. */
+.page > .arrival,
+.reading > .arrival {
+  min-height: clamp(200px, 48svh, 520px);
+  text-align: center;
+}
+.page > .arrival .arrival-art {
+  width: min(80%, clamp(156px, 24svh, 212px));
+}
+.arrival-art :is(path, circle, rect, ellipse, g) {
+  transform-origin: 0 0;
+  animation-duration: var(--beat);
+  animation-timing-function: var(--spring);
+  animation-iteration-count: infinite;
+}
+.arrival b {
+  margin-inline-start: .65em;
+  font-variant-numeric: tabular-nums;
+  color: var(--teal);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.arrival-meter {
+  width: min(208px, 80%);
+  height: 4px;
+  appearance: none;
+  border: 0;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--line);
+  accent-color: var(--teal);
+}
+.arrival-meter::-webkit-progress-bar { background: var(--line); }
+.arrival-meter::-webkit-progress-value {
+  background: var(--teal);
+  border-radius: inherit;
+  transition: width .32s var(--curve);
+}
+.arrival-meter::-moz-progress-bar { background: var(--teal); }
+.arrival.compact {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.arrival.compact .arrival-art { width: 52px; }
+.arrival.compact progress {
+  flex: 1;
+  min-width: 48px;
+}
+
+/* 启问 · All three leaves turn about the same junction into the brand mark. */
+[data-motion='ask'] { --beat: 3.2s; }
+.arrival-art .bud {
+  animation-name: lift-bud;
+  animation-timing-function: cubic-bezier(.48, 0, .24, 1);
+}
+@keyframes lift-bud {
+  0%, 100% { transform: translateY(30px); }
+  43%, 56% { transform: translateY(12px); }
+}
+/* One 60-unit petal pre-rotated to -134°, -42° and 40°.
+   Folding leaves the tips at -24°, 0° and 24° from vertical. */
+.arrival-art .bud-tail {
+  fill: var(--cinnabar);
+  --fold: 110deg;
+  --closed: path('M0 0C3.1 24.81-18.48 45.65-43.16 41.68C-46.26 16.87-24.68-3.97 0 0Z');
+}
+.arrival-art .bud-left {
+  fill: var(--deep);
+  --fold: 42deg;
+  --closed: path('M0 0C-24.9 2.24-44.97-20.06-40.15-44.59C-15.25-46.82 4.83-24.53 0 0Z');
+}
+.arrival-art .bud-right {
+  --fold: -16deg;
+  --closed: path('M0 0C-5.68-24.35 13.6-47.33 38.57-45.96C44.25-21.62 24.96 1.37 0 0Z');
+}
+.arrival-art :is(.bud-tail, .bud-left, .bud-right) {
+  animation-name: unfold-bud;
+  animation-timing-function: cubic-bezier(.48, 0, .24, 1);
+}
+@keyframes unfold-bud {
+  0%, 100% { transform: rotate(var(--fold)); d: var(--closed); }
+  43%, 56% { transform: rotate(0deg); d: var(--open); }
+}
+
+/* 回响 · The same contour expands in two successively smaller waves. */
+[data-motion='echo'] { --beat: 2.4s; }
+.arrival-art .syllable {
+  fill: var(--cinnabar);
+  transform-box: fill-box;
+  transform-origin: center;
+  clip-path: var(--cookie);
+  animation-name: voice-pulse;
+}
+.arrival-art .voice {
+  --reach: 43px;
+  --rest: 37px;
+  --size: 1;
+  animation-delay: calc(.31s - var(--beat));
+}
+.arrival-art .overtone {
+  fill: var(--deep);
+  --reach: 83px;
+  --rest: 76px;
+  --size: .63;
+  animation-delay: calc(.62s - var(--beat));
+}
+.arrival-art :is(.voice, .overtone) {
+  transform: translateX(var(--reach)) scale(var(--size));
+  animation-name: voice-carry;
+  animation-timing-function: cubic-bezier(.42, 0, .24, 1);
+}
+@keyframes voice-pulse {
+  0%, 100% { clip-path: var(--circle); transform: scale(.77); }
+  18% { clip-path: var(--cookie); transform: rotate(30deg) scale(1.08); }
+  51% { clip-path: var(--circle); transform: rotate(60deg) scale(.88); }
+}
+@keyframes voice-carry {
+  0%, 100% {
+    transform: translateX(var(--rest)) scale(var(--size));
+    d: path('M0-17C8-17 12-14 13-10C13.5-8 14-10 14 0C14 10 13.5 8 13 10C12 14 8 17 0 17C-8 17-12 14-13 10C-13.5 8-14 10-14 0C-14-10-13.5-8-13-10C-12-14-8-17 0-17Z');
+  }
+  21% { transform: translateX(var(--reach)) scale(var(--size)); d: var(--wave); }
+  52% {
+    transform: translateX(calc(var(--reach) + 3px)) scale(var(--size));
+    d: path('M0-26C8-26 14-21 14-14C14-10 14-10 14 0C14 10 14 10 14 14C14 21 8 26 0 26C-8 26-14 21-14 14C-14 10-14 10-14 0C-14-10-14-10-14-14C-14-21-8-26 0-26Z');
+  }
+}
+
+/* 汇聚 · Opposite pairs of rounded tiles exchange places over half a turn. */
+.arrival-art .whorl {
+  transform: rotate(32deg);
+  animation-name: turn-pairs;
+  animation-timing-function: cubic-bezier(.38, .16, .26, 1);
+}
+.arrival-art .petal {
+  transform: translateY(-24px) rotate(45deg) scale(.94);
+  animation-name: converge;
+}
+.arrival-art .whorl g:nth-child(even) {
+  fill: var(--deep);
+}
+.arrival-art .whorl g:nth-child(even) .petal { animation-delay: -.12s; }
+.arrival-art .pollen {
+  fill: var(--cinnabar);
+  animation-name: gather-centre;
+}
+@keyframes turn-pairs {
+  0% { transform: rotate(15deg); }
+  48% { transform: rotate(137deg); }
+  100% { transform: rotate(195deg); }
+}
+@keyframes converge {
+  0%, 100% {
+    transform: translateY(-34px) rotate(18deg) scale(.63);
+    d: path('M-20-8Q-20-20-8-20H8Q20-20 20-8V8Q20 20 8 20H-8Q-20 20-20 8Z');
+  }
+  39% { transform: translateY(-21px) rotate(45deg) scale(1.03); d: var(--tile); }
+  54%, 65% { transform: translateY(-24px) rotate(45deg) scale(.94); d: var(--tile); }
+}
+@keyframes gather-centre {
+  0%, 100% { transform: scale(.76); }
+  35% { transform: scale(.44); }
+  47% { transform: scale(1.48); }
+  62% { transform: scale(1); }
+}
+
+/* 聚焦 · Keep the highlight fixed relative to the pupil. */
+[data-motion='focus'] { --beat: 2.8s; }
+.arrival-art .pupil {
+  fill: var(--deep);
+  animation-name: resolve-pupil;
+}
+.arrival-art .iris {
+  transform-box: fill-box;
+  transform-origin: center;
+  clip-path: var(--flower);
+  animation-name: resolve-iris;
+  animation-timing-function: cubic-bezier(.44, .03, .28, 1);
+}
+.arrival-art .aperture { animation-name: resolve-eye; }
+@keyframes resolve-pupil {
+  0%, 100% { transform: scale(1.72); }
+  43%, 65% { transform: scale(1); }
+}
+@keyframes resolve-iris {
+  0%, 100% { clip-path: var(--diamond); transform: rotate(-7deg) scale(.86); }
+  43% { clip-path: var(--flower); transform: rotate(101deg) scale(1.08); }
+  58%, 65% { clip-path: var(--flower); transform: rotate(96deg); }
+}
+@keyframes resolve-eye {
+  0%, 24%, 79%, 100% { transform: scale(.35, 0); }
+  46% { transform: scale(1.04, 1.1); }
+  56%, 65% { transform: scale(1); }
+}
+
+/* 联结 · the intersection is the insight. */
+[data-motion='link'] { --beat: 2.6s; }
+.arrival-art .link-source { transform: translateX(-19px); animation-name: cite; }
+.arrival-art :is(.link-source, .link-result) {
+  animation-timing-function: cubic-bezier(.45, 0, .22, 1);
+}
+.arrival-art .link-result {
+  fill: var(--cinnabar);
+  mix-blend-mode: multiply;
+  transform: translateX(19px) rotate(45deg);
+  animation-name: relate;
+}
+.arrival-art .insight {
+  fill: var(--paper);
+  animation-name: reveal-link;
+}
+@keyframes cite {
+  0%, 100% { transform: translateX(-45px) scale(.8); }
+  36% { transform: translateX(-13px) scale(1.08, .94); }
+  52%, 62% { transform: translateX(-18px) scale(1); }
+}
+@keyframes relate {
+  0%, 100% { transform: translateX(45px) rotate(-14deg) scale(.84); }
+  39% { transform: translateX(14px) rotate(51deg) scale(1.03); }
+  54%, 66% { transform: translateX(19px) rotate(45deg); }
+}
+@keyframes reveal-link {
+  0%, 20%, 78%, 100% { transform: scale(0) rotate(-45deg); }
+  38% { transform: scale(1.16) rotate(6deg); }
+  53%, 61% { transform: scale(1); }
+}
+
+/* 成篇 · fan and align. */
+[data-motion='compose'] { --beat: 2.8s; }
+.arrival-art .leaf {
+  --angle: -52deg;
+  fill: var(--sage);
+  transform: rotate(var(--angle));
+  animation-name: collate;
+  animation-timing-function: cubic-bezier(.5, 0, .23, 1);
+}
+.arrival-art .leaf:nth-child(2) {
+  --angle: 52deg;
+  fill: var(--deep);
+  animation-delay: -.12s;
+}
+.arrival-art .leaf:nth-child(3) {
+  --angle: 0deg;
+  fill: inherit;
+  animation-delay: -.24s;
+}
+.arrival-art .seal {
+  fill: var(--cinnabar);
+  transform: translate(23px, 24px) rotate(-9deg);
+  animation-name: settle-seal;
+  animation-timing-function: cubic-bezier(.42, 0, .24, 1);
+}
+@keyframes collate {
+  0%, 100% { transform: rotate(var(--angle)); }
+  37%, 57% { transform: rotate(calc(var(--angle) * .14)) scale(1.28, 1); }
+  82% { transform: rotate(calc(var(--angle) * 1.12)) scale(.96, 1.02); }
+}
+/* Lift, touch down, then carry one short stroke across the aligned pages. */
+@keyframes settle-seal {
+  0%, 100% { transform: translate(33px, -5px) rotate(6deg) scale(.76); }
+  12% { transform: translate(38px, -14px) rotate(17deg) scale(.68); }
+  31% {
+    transform: translate(-8px, 12px) rotate(-15deg) scale(.94);
+    animation-timing-function: cubic-bezier(.32, 0, .32, 1);
+  }
+  47% { transform: translate(25px, 24px) rotate(-7deg) scale(1.07); }
+  56%, 62% { transform: translate(23px, 24px) rotate(-9deg) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arrival-art * { animation: none !important; }
+  .arrival-meter::-webkit-progress-value { transition: none; }
+}

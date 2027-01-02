@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "yonder-domain-knowledge"
+version = "0.1.0"
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["domain_knowledge", "domain_knowledge.assets", "domain_knowledge.asr_assets", "domain_knowledge.visual_assets"]
+package-dir = {"domain_knowledge.assets" = "knowledge", "domain_knowledge.asr_assets" = "asr", "domain_knowledge.visual_assets" = "stimuli"}
+
+[tool.setuptools.package-data]
+"domain_knowledge.assets" = ["*.jsonl", "*.md"]
+
+"domain_knowledge.asr_assets" = ["normalization_rules.json", "hotwords.csv"]
+"domain_knowledge.visual_assets" = ["manifest.jsonl", "photos/*.jpg", "generated/*.png", "videos/*.mp4"]

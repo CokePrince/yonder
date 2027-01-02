@@ -1,0 +1,18 @@
+{
+  "name": "yonder-interview-platform",
+  "private": true,
+  "workspaces": [
+    "packages/*",
+    "frontend",
+    "admin-frontend"
+  ],
+  "scripts": {
+    "dev:admin": "npm -w admin-frontend run dev",
+    "dev:participant": "npm -w frontend run dev",
+    "build:participant": "npm -w frontend run build",
+    "build:admin": "npm -w admin-frontend run build",
+    "build": "npm run build:participant && npm run build:admin",
+    "check": "npm -w frontend exec tsc -- -b && npm -w admin-frontend run check",
+    "test:launch": "npm -w admin-frontend run test:launch"
+  }
+}

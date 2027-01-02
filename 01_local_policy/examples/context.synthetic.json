@@ -1,0 +1,6 @@
+{
+  "current_input": {"event_id": "demo-e1", "kind": "text", "text": "我想先聊一下脚踏开关，用起来挺顺手。"},
+  "recent_dialogue": [],
+  "recent_decisions": [],
+  "interaction_policy": {"default": "natural_conversation", "component_triggers": ["T1", "T2"]}
+}
